@@ -3,6 +3,6 @@
 # with their quote using an f-string, and print it
 
 famous_person = "Jorge Luis Borges"
-message = 'once wrote, "El tiempo es la sustancia de que estoy hecho."'
+message = f'{famous_person} once wrote, "El tiempo es la sustancia de que estoy hecho".'
+print(message)
 
-print(f"{famous_person} {message}")
