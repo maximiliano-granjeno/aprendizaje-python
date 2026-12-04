@@ -1,3 +1,4 @@
+# Exercise A
 ## Why is `motos.insert(99, 'bmw')` valid?
 
 ``` Python
@@ -55,3 +56,28 @@ which is the gap between 'yamaha' and 'suzuki'. Note that `insert(-1, x)`
 does NOT append: it inserts before the last element. And if `len(s) + i`
 is still negative (e.g. `insert(-99, x)`), Python uses 0, so x goes at the
 beginning.
+
+# Exercise B
+
+## Time Growth and Complexity
+
+| Operation | 100,000 | 1,000,000 | Factor |
+| --- | --- | --- | --- |
+| `append(0); pop()` | 18 ns | 18.1 ns | **×1.0** |
+| `insert(0, 0); pop(0)` | 58.2 µs | 634 µs | **×10.9** |
+
+The time for `append(0)/pop()` basically did not grow. `append` assigns a pointer at the last free position, and `pop` removes the last pointer on the list without shifting the rest. This results in a time complexity of **O(1)**.
+
+In contrast, `insert(0,0)` shifts every pointer one slot to the right to make room at index 0. `pop(0)` removes the first element, requiring all subsequent pointers to shift one position left to fill the gap. This results in 2n pointer moves per loop, giving it an **O(n)** time complexity.
+
+The budget of moving each pointer remained almost identical across list sizes (0.29 ns vs 0.32 ns). Consequently, the time scaled almost perfectly linearly with the list size on this machine (10.9× time growth for 10× size growth).
+
+## Double-Ended Operations in O(1)
+
+The correct standard library structure for this is **`collections.deque`** (double-ended queue).
+
+According to the Python documentation:
+
+> Deques support thread-safe, memory efficient appends and pops from either side of the deque with approximately the same O(1) performance in either direction.
+
+Deques achieve this by using a doubly linked list of fixed-length blocks rather than a single contiguous array of pointers. This allows O(1) insertions and deletions at both the head and the tail without shifting other elements.
