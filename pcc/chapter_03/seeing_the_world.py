@@ -15,6 +15,9 @@ locations.reverse()
 print(f'Reversed original list: {locations}\n')
 # Interesting how sorted(locations, reverse=True) != locations.reverse()
 
+locations.reverse()
+print(f'List back to its original order: {locations}\n')
+
 locations.sort()
 print(f'Original list in alpahbetical order: {locations}\n')
 
