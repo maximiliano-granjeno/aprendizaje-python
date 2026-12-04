@@ -13,7 +13,7 @@ print(f'Dear {guests[-1].title()}, would you like to come with me to this amazin
 
 print("Found a bigger table!\n")
 # Use -4 to test the documentation about negative indexes and how slicing works
-guests.insert(-4, 'sarai')
+guests.insert(0, 'sarai')
 # len(guest)//2 is the easiest way to ensure its the middle of the list. // to get an int
 guests.insert((len(guests)//2), 'mariel') 
 guests.append('josa')
