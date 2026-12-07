@@ -6,5 +6,7 @@
 
 # Secrets #
 .env*
-.env
 !.env.example
+
+# Python stuff #
+.vscode
