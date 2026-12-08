@@ -4,8 +4,10 @@ friend_foods = my_foods[:]
 my_foods.append("cannoli")
 friend_foods.append("ice cream")
 
-for x in my_foods:
-    print(f"My favorite foods are: {x}")
+print("My favorite foods are:")
+for food in my_foods:
+    print(food)
 
-for y in friend_foods:
-    print(f"My friends favorite foods are: {y}")
+print("My friend's favorite foods are:")
+for food in friend_foods:
+    print(food)

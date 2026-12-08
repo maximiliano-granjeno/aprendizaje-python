@@ -5,8 +5,10 @@ friend_pizzas = pizzas[:]
 pizzas.append("hawaian")
 friend_pizzas.append("boneless")
 
-for x in pizzas:
-    print(f"My favorite pizzas are: {x}")
+print("My favorite pizzas are:")
+for pizza in pizzas:
+    print(pizza)
 
-for y in friend_pizzas:
-    print(f"My friend's favorite pizzas are: {y}")
+print("My friend's favorite pizzas are:")
+for pizza in friend_pizzas:
+    print(pizza)
