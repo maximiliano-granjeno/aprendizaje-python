@@ -8,11 +8,10 @@ print(f"Heard {guests[1].capitalize()} can't make it to the dinner\n")
 guests[-2] = 'elon musk'
 
 print(f'To Mr {guests[0].title()},\nPlease receive my invitation to dinner with us at Chateau Ledau.')
-print(f'To Mr {guests[1].capitalize()},\nPlease receive my invitation to dinner with us at Chateau Ledau.')
+print(f'To Mr {guests[1].title()},\nPlease receive my invitation to dinner with us at Chateau Ledau.')
 print(f'Dear {guests[-1]}, would you like to come with me to this amazing dinner I have?\n')
 
 print("Found a bigger table!\n")
-# Use -4 to test the documentation about negative indexes and how slicing works
 guests.insert(0, 'sarai')
 # len(guest)//2 is the easiest way to ensure its the middle of the list. // to get an int
 guests.insert((len(guests)//2), 'mariel') 
