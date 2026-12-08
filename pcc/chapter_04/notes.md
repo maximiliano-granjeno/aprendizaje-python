@@ -1,4 +1,20 @@
-## Reassigning a loop variable
+# Exercise A
+Exercise A consists of lab exercises from Chapter 4 (lists and loops) that I couldn't explain.
+Here is a short list of them: 
+- L1 · the for loop under the hood
+- L2 · the for loop variable after the loop
+- L3 · reassigning the for loop variable
+- L4 · deleting while iterating
+- L5 · range is not a list
+- L6 · adding floats
+- L7 · slices vs. out-of-range indexes
+- L8 · identity vs. equality
+- L9 · shallow copy
+- L10 · the tic-tac-toe board
+- L11 · is this a tuple?
+- L12 · the tuple puzzle
+
+### L3 · Reassigning a loop variable
 
 When I run:
 
@@ -29,7 +45,7 @@ nums = [n * 10 for n in nums]
 
 https://nedbatchelder.com/text/names.html
 
-## Is `range` a list?
+### L5 · `range` is not a list
 
 No. In Python 3, `range` is its own immutable sequence type. To see the difference, compare how much memory each one takes for a large argument:
 
@@ -45,7 +61,7 @@ The list, on the other hand, stores one 8-byte reference per item: 1,000,000 × 
 
 https://docs.python.org/3/library/stdtypes.html#range
 
-## Tic-tac-toe
+### L10 · the tic-tac-toe board
 
 I thought `board = [['.'] * 3] * 3` was a simple way to create a 3x3 matrix. It turns out it isn't. But why? Let's dig into what it actually does:
 
@@ -60,7 +76,10 @@ I thought `board = [['.'] * 3] * 3` was a simple way to create a 3x3 matrix. It 
 
 https://docs.python.org/3/faq/programming.html#how-do-i-create-a-multidimensional-list
 
-## Why numbering should start at zero
+
+# Exercise B
+ 
+### Why numbering should start at zero
 
 To denote a subsequence such as 2, 3, …, 12, Dijkstra compares four conventions and prefers $2 \le i < 13$: inclusive lower bound, exclusive upper bound. With this convention:
 
@@ -75,13 +94,16 @@ This is exactly how `range(0, N)` and slicing (`a[2:13]`) work in Python.
 
 https://www.cs.utexas.edu/~EWD/transcriptions/EWD08xx/EWD831.html
 
-## Why each moving average is labeled with the date of its last observation, not its first
+# Exercise C
+ 
+### Why each moving average is labeled with the date of its last observation, not its first
 
 A trailing moving average over k days computed at date t only uses observations t−k+1, …, t, so its value is already known at t. If it were labeled with its first date, the value at t would include k−1 future observations: a feature built that way leaks information that wouldn't be available at prediction time (look-ahead bias, a form of data leakage).
 
 That's also what keeps a chronological train/test split clean: no row in the training set contains data from the test period.
 
-## Ruff version
+
+# Ruff version
 
 ```bash
 uvx ruff --version
