@@ -8,5 +8,5 @@
 .env*
 !.env.example
 
-# Python stuff #
+# IDE stuff #
 .vscode
