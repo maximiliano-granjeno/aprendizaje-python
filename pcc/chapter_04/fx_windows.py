@@ -1,3 +1,5 @@
+import itertools
+
 SERIES = ("SF43718", "FIX", "MXN per USD")
 
 RAW = [
@@ -20,8 +22,6 @@ RAW = [
 
 WINDOW = 5
 TRAIN_SHARE = 0.8
-# Number of moving-average windows to print
-N_WINDOWS = 10
 # What-if: replace the last observation with 18.5000 and recompute the mean.
 SCENARIO_LAST = 18.5000
 
@@ -30,34 +30,34 @@ print(f"{series_id} | {series_name} | {units}")
 
 # Split RAW into two parallel lists: dates and values
 dates = [row[0] for row in RAW]
-values = [col[1] for col in RAW]
+values = [row[1] for row in RAW]
 
 # "N/E" marks days with no published rate (e.g., bank holidays)
 skipped = values.count("N/E")
 valid = len(RAW) - skipped
 print(f"Observations: {len(RAW)} raw, {valid} valid, {skipped} skipped (N/E)")
 
-[
-    (dates.pop(values.index("N/E")), values.pop(values.index("N/E")))
-    for x in range(skipped)
-]
+dates = [dates[x] for (x, y) in enumerate(values) if y != "N/E"]
+values = [x for x in values if x != "N/E"]
 
 val_conv = [float(x) for x in values]
-
-print(f"Min: {min(val_conv):.4f} on {dates[val_conv.index(min(val_conv))]}")
-print(f"Max: {max(val_conv):.4f} on {dates[val_conv.index(max(val_conv))]}")
+min_val = min(val_conv)
+max_val = max(val_conv)
+print(f"Min: {min_val:.4f} on {dates[val_conv.index(min_val)]}")
+print(f"Max: {max_val:.4f} on {dates[val_conv.index(max_val)]}")
 print(f"Mean: {(sum(val_conv) / valid):.4f}")
 
-daily_move = [abs(y - x) for (x, y) in list(zip(val_conv, val_conv[1:]))]
-largest_daily_move = max(daily_move)
+daily_move = [y - x for (x, y) in list(itertools.pairwise(val_conv))]
+largest_daily_move = max(daily_move, key=abs)
 ldm_index = daily_move.index(largest_daily_move)
 print(f"Largest daily move: {largest_daily_move:+.4f} on {dates[ldm_index + 1]}")
 
-print(f"{WINDOW}-day moving average ({N_WINDOWS} windows):")
-moving_average = [(sum(val_conv[x : WINDOW + x]) / WINDOW) for x in range(N_WINDOWS)]
+n_windows = valid - (WINDOW - 1)
 
+print(f"{WINDOW}-day moving average ({n_windows} windows):")
+moving_average = [(sum(val_conv[x : WINDOW + x]) / WINDOW) for x in range(n_windows)]
 
-for x, y in list(zip(range(N_WINDOWS), moving_average)):
+for x, y in zip(range(n_windows), moving_average):
     print(f"  {dates[(WINDOW - 1) + x]}  {y:.4f}")
 
 train_obs = round(valid * TRAIN_SHARE)
@@ -67,7 +67,8 @@ print(f"Train: {train_obs} obs ({dates[0]} -> {dates[train_obs - 1]})")
 print(
     f"Test: {test_obs} obs ({dates[train_obs]} -> {dates[(train_obs + test_obs) - 1]})"
 )
-print(
-    f"Scenario mean (last = {SCENARIO_LAST:.4f}): {((sum(val_conv[:-1]) + SCENARIO_LAST) / valid):.4f}"
-)
-print(f"Original last value: {val_conv[-1]}")
+
+sc_mean = (sum(float(x[1]) for x in RAW[:-1] if x[1] != "N/E") + SCENARIO_LAST) / valid
+
+print(f"Scenario mean (last = {SCENARIO_LAST:.4f}): {sc_mean:.4f}")
+print(f"Original last value: {RAW[-1][1]}")
