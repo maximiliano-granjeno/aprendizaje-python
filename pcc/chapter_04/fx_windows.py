@@ -1,3 +1,4 @@
+import copy
 import itertools
 
 SERIES = ("SF43718", "FIX", "MXN per USD")
@@ -52,13 +53,13 @@ largest_daily_move = max(daily_move, key=abs)
 ldm_index = daily_move.index(largest_daily_move)
 print(f"Largest daily move: {largest_daily_move:+.4f} on {dates[ldm_index + 1]}")
 
-n_windows = valid - (WINDOW - 1)
+n_windows = max(0, valid - (WINDOW - 1))
 
 print(f"{WINDOW}-day moving average ({n_windows} windows):")
 moving_average = [(sum(val_conv[x : WINDOW + x]) / WINDOW) for x in range(n_windows)]
 
-for x, y in zip(range(n_windows), moving_average):
-    print(f"  {dates[(WINDOW - 1) + x]}  {y:.4f}")
+for x in range(n_windows):
+    print(f"  {dates[(WINDOW - 1) + x]}  {moving_average[x]:.4f}")
 
 train_obs = round(valid * TRAIN_SHARE)
 test_obs = valid - train_obs
@@ -68,7 +69,11 @@ print(
     f"Test: {test_obs} obs ({dates[train_obs]} -> {dates[(train_obs + test_obs) - 1]})"
 )
 
-sc_mean = (sum(float(x[1]) for x in RAW[:-1] if x[1] != "N/E") + SCENARIO_LAST) / valid
+scenario = copy.deepcopy(RAW)
+scenario[-1][1] = f"{SCENARIO_LAST:.4f}"
+
+sc_vals = [float(x[1]) for x in scenario if x[1] != "N/E"]
+sc_mean = sum(sc_vals) / len(sc_vals)
 
 print(f"Scenario mean (last = {SCENARIO_LAST:.4f}): {sc_mean:.4f}")
 print(f"Original last value: {RAW[-1][1]}")
