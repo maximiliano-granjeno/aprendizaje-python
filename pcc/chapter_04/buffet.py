@@ -2,7 +2,7 @@ menu = ("shrimp", "tacos", "meat balls", "fries", "sushi")
 
 for food in menu:
     print(food)
-    
+
 # menu[0] = 'ramen'
 #
 # Traceback (most recent call last):
