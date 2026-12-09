@@ -38,7 +38,7 @@ skipped = values.count("N/E")
 valid = len(RAW) - skipped
 print(f"Observations: {len(RAW)} raw, {valid} valid, {skipped} skipped (N/E)")
 
-dates = [dates[x] for (x, y) in enumerate(values) if y != "N/E"]
+dates = [dates[i] for (i, value) in enumerate(values) if value != "N/E"]
 values = [x for x in values if x != "N/E"]
 
 val_conv = [float(x) for x in values]
@@ -48,7 +48,7 @@ print(f"Min: {min_val:.4f} on {dates[val_conv.index(min_val)]}")
 print(f"Max: {max_val:.4f} on {dates[val_conv.index(max_val)]}")
 print(f"Mean: {(sum(val_conv) / valid):.4f}")
 
-daily_move = [y - x for (x, y) in list(itertools.pairwise(val_conv))]
+daily_move = [y - x for (x, y) in itertools.pairwise(val_conv)]
 largest_daily_move = max(daily_move, key=abs)
 ldm_index = daily_move.index(largest_daily_move)
 print(f"Largest daily move: {largest_daily_move:+.4f} on {dates[ldm_index + 1]}")
