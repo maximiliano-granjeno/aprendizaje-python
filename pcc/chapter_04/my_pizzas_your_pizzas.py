@@ -2,7 +2,7 @@ pizzas = ["diavola", "pepperoni", "margarita"]
 
 friend_pizzas = pizzas[:]
 
-pizzas.append("hawaian")
+pizzas.append("hawaiian")
 friend_pizzas.append("boneless")
 
 print("My favorite pizzas are:")
