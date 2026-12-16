@@ -14,6 +14,19 @@ To put what I learn into practice, I:
 Files in `pcc` follow the pattern `pcc/chapter_<NN>/<program_name>.py`, where <NN> is the two-digit chapter number.
 For example, `pcc/chapter_01/hello_world.py` is the example program from chapter 1
 
+## Development setup
+
+This repo uses [uv](https://docs.astral.sh/uv/) to manage the Python
+version and dependencies, so everyone gets the same environment
+(pinned in `.python-version` and `uv.lock`). [Ruff](https://docs.astral.sh/ruff/),
+Astral's linter and formatter, is included as a dev dependency.
+
+```bash
+uv sync                # create .venv and install dependencies
+uv run ruff check      # lint
+uv run ruff format     # format
+```
+
 ## How to run the code
 **Python 3.12 or later (tested on 3.12.7)**
 
@@ -32,4 +45,3 @@ Windows
 py pcc\chapter_01\hello_world.py
 py calibration\ladder.py
 ```
-
