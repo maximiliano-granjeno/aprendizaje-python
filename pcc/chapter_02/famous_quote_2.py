@@ -5,4 +5,3 @@
 famous_person = "Jorge Luis Borges"
 message = f'{famous_person} once wrote, "El tiempo es la sustancia de que estoy hecho".'
 print(message)
-

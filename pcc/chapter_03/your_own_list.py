@@ -1,4 +1,4 @@
-cars = ['mazda', 'toyota', 'tesla', 'jeep']
+cars = ["mazda", "toyota", "tesla", "jeep"]
 
 print(f"Currently I drive a {cars[0].title()}")
 print(f"I would love to have a {cars[1].title()} prius")
