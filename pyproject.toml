@@ -1,7 +1,7 @@
 [project]
 name = "aprendizaje-python"
 version = "0.1.0"
-description = "Add your description here"
+description = "This project follows my Python learning path"
 readme = "README.md"
 authors = [
     { name = "Maximiliano Granjeno", email = "maximilianogranjeno@gmail.com" }
