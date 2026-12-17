@@ -20,6 +20,8 @@ exclude = [
     ".ruff_cache",
     ".vscode",
     ".venv",
+    # exclude ladder to document past errors
+    "calibration/ladder.py",
 ]
 
 line-length = 88
