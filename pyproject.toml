@@ -13,3 +13,32 @@ dependencies = []
 dev = [
     "ruff>=0.17.7",
 ]
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".ruff_cache",
+    ".vscode",
+    ".venv",
+]
+
+line-length = 88
+indent-width = 4
+
+[tool.ruff.lint]
+select = [
+    "E","F","UP","B","SIM","I","RUF"
+]
+ignore = ["E501"]
+
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+|(_+[\\p{XID_Continue}]*[\\p{XID_Continue}--_]+?))$"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+docstring-code-format = false
+docstring-code-line-length = "dynamic"
